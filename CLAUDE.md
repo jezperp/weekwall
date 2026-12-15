@@ -128,20 +128,18 @@ Edge Function `ics-feed` (public, `--no-verify-jwt`, auth by unguessable token i
 
 ## Current status
 
-- Phase 0 steps 1–5 done locally (not committed, no GitHub repo yet):
-  - Vite vue-ts scaffold + deps (Nunito font), plumbing from WeekPay (`lib/supabase.ts`, `authLinkError.ts`, `theme.ts`, `language.ts`, `i18n.ts`, `stores/auth.ts`, router + guard, styles, deploy workflow).
-  - `lib/invite.ts`: keeps `?invite=<token>` in localStorage through sign-up/confirmation; login opens in sign-up mode when an invite is pending. Accepting happens in phase 1.
-  - Views: `LoginView` (sign in / sign up / forgot), `PasswordView`, placeholder `HomeView` ("Hej, <email>" + sign out).
-  - `.env` filled in (Supabase project `yryfeefdpkwwdzfowkwt`). `git init` on `main` with per-repo identity.
-  - `supabase/migrations/0001_init.sql` written — **not yet run** (could not be test-run locally: no Postgres/Docker running).
-  - `npm run build` passes.
+- **Phase 0 done** (except the user's final check of sign-in on Pages).
+  - App scaffolded with WeekPay plumbing (PKCE auth, theme, language, i18n, router guard, deploy workflow). Font Nunito.
+  - `lib/invite.ts` keeps `?invite=<token>` (localStorage) through sign-up; login opens in sign-up mode when an invite is pending. Accepting happens in phase 1.
+  - Views: `LoginView`, `PasswordView`, placeholder `HomeView` ("Hej, <email>" + sign out).
+  - `0001_init.sql` **has been run** in Supabase (project `yryfeefdpkwwdzfowkwt`). Auth URL config done; sign-in verified locally.
+  - GitHub `jezperp/weekwall` (public) created, secrets `VITE_SUPABASE_URL` / `VITE_SUPABASE_PUBLISHABLE_KEY` set, Pages = GitHub Actions. First deploy green: https://jezperp.github.io/weekwall/
 
 ## Next steps
 
-- User: run `0001_init.sql` in the SQL Editor; set Auth URL config (Site URL `https://jezperp.github.io/weekwall/`, Redirect URLs that + `http://localhost:5173/weekwall/`), keep email sign-ups + confirmation on.
-- User: verify sign up / sign in / reset locally (`npm run dev`).
-- Agent (ask first, one by one): `gh repo create jezperp/weekwall --public`, `gh secret set` for the two `VITE_` vars, Pages source = GitHub Actions, first commit + push. Then verify on Pages.
-- Then Phase 1.
+- User: verify sign-in on Pages.
+- Phase 1 – Family, people, invites (start with the `frontend-design` skill for the design direction).
+- Housekeeping: bump `actions/checkout`, `setup-node`, `upload-pages-artifact`, `deploy-pages` to Node 24 versions (deprecation warning on Node 20 actions).
 
 ## Decisions
 
@@ -155,6 +153,7 @@ Edge Function `ics-feed` (public, `--no-verify-jwt`, auth by unguessable token i
 - Repo public under `jezperp`, GitHub Pages, hash router.
 - Calendar views built in-house (no FullCalendar).
 - Font: Nunito (`@fontsource-variable/nunito`). Provisional primary `#e8734a` (warm orange) until the phase 1 design pass.
+- Migration 0001 has been run: never edit it, add 0002+.
 - Schema details (0001): all-day `end_date` is **exclusive** (iCalendar style); `rrule` stores only the RRULE part; exdates split into `exdates timestamptz[]` + `exdate_dates date[]`; detached occurrences use `original_start` / `original_date`; `external_recurrence_id` is `''` (not null) for masters so `unique (calendar_id, external_uid, external_recurrence_id)` works for upserts.
 - Cross-family references blocked with composite FKs `(id, family_id)`; a calendar's `source` can't change (trigger).
 - `accept_invite(token, person_id?, my_name?, my_color?)`: either links an existing unlinked adult person or creates one. If the invite has an email, it must match the caller's email. Invites expire after 7 days.
