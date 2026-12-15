@@ -1,0 +1,36 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "somethingWrong": "Something went wrong"
+  },
+  "login": {
+    "email": "Email",
+    "password": "Password",
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "noAccount": "No account? Create one",
+    "checkEmail": "Check your email to confirm your account.",
+    "forgot": "Forgot password?",
+    "forgotHint": "Enter your email and we'll send you a link to choose a new password.",
+    "sendReset": "Send link",
+    "resetSent": "If there's an account with that address, we've sent a link.",
+    "backToSignIn": "Back to sign in",
+    "linkExpired": "The link is invalid or has expired. Request a new one below.",
+    "linkError": "Something went wrong with the link. Request a new one below.",
+    "invited": "You've been invited to a family. Create an account or sign in to join."
+  },
+  "home": {
+    "hello": "Hi, {email}",
+    "comingSoon": "The family calendar is coming here soon.",
+    "signOut": "Sign out"
+  },
+  "password": {
+    "title": "New password",
+    "new": "New password",
+    "repeat": "Repeat password",
+    "mismatch": "The passwords don't match.",
+    "save": "Save password",
+    "changed": "Your password has been changed.",
+    "continue": "Continue"
+  }
+}

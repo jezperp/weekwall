@@ -1,0 +1,18 @@
+.login {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  place-items: center;
+  padding: 1rem;
+
+  &__card {
+    width: 100%;
+    max-width: 24rem;
+    padding: 2rem;
+  }
+
+  &__title {
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+}

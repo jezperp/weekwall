@@ -1,0 +1,36 @@
+{
+  "common": {
+    "cancel": "Avbryt",
+    "somethingWrong": "Något gick fel"
+  },
+  "login": {
+    "email": "E-post",
+    "password": "Lösenord",
+    "signIn": "Logga in",
+    "signUp": "Skapa konto",
+    "noAccount": "Inget konto? Skapa konto",
+    "checkEmail": "Kolla din e-post för att bekräfta kontot.",
+    "forgot": "Glömt lösenord?",
+    "forgotHint": "Skriv din e-post så skickar vi en länk där du väljer ett nytt lösenord.",
+    "sendReset": "Skicka länk",
+    "resetSent": "Om det finns ett konto med den adressen har vi skickat en länk.",
+    "backToSignIn": "Tillbaka till inloggning",
+    "linkExpired": "Länken är ogiltig eller har gått ut. Begär en ny nedan.",
+    "linkError": "Något gick fel med länken. Begär en ny nedan.",
+    "invited": "Du har blivit inbjuden till en familj. Skapa ett konto eller logga in för att gå med."
+  },
+  "home": {
+    "hello": "Hej, {email}",
+    "comingSoon": "Familjens kalender kommer snart här.",
+    "signOut": "Logga ut"
+  },
+  "password": {
+    "title": "Nytt lösenord",
+    "new": "Nytt lösenord",
+    "repeat": "Upprepa lösenordet",
+    "mismatch": "Lösenorden matchar inte.",
+    "save": "Spara lösenord",
+    "changed": "Lösenordet är bytt.",
+    "continue": "Fortsätt"
+  }
+}
